@@ -1,134 +1,183 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Sky Cold Brew Admin</title>
 
 <style>
-body {
-    margin:0;
-    font-family:-apple-system,BlinkMacSystemFont,Arial;
-    background:linear-gradient(160deg,#041b33,#0879c9);
-    color:white;
-    min-height:100vh;
+
+*{
+box-sizing:border-box;
 }
 
-.header {
-    padding:30px 20px 10px;
-    font-size:32px;
-    font-weight:800;
+body{
+margin:0;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial;
+background:linear-gradient(160deg,#021526,#087dcc);
+color:white;
+min-height:100vh;
 }
 
-.subtitle {
-    padding:0 20px 20px;
-    opacity:.8;
+header{
+padding:25px 20px;
+font-size:30px;
+font-weight:800;
 }
 
-.card {
-    margin:15px;
-    padding:22px;
-    background:rgba(255,255,255,.12);
-    border-radius:24px;
+.subtitle{
+padding:0 20px 20px;
+opacity:.8;
 }
 
-.value {
-    font-size:32px;
-    font-weight:bold;
-    margin-top:10px;
+.page{
+display:none;
 }
 
-button {
-    width:calc(100% - 30px);
-    margin:8px 15px;
-    padding:18px;
-    border-radius:18px;
-    border:none;
-    font-size:18px;
-    font-weight:600;
-    color:#075a9c;
+.active{
+display:block;
 }
 
-.hidden {
-    display:none;
+.card{
+margin:15px;
+padding:20px;
+background:rgba(255,255,255,.13);
+border-radius:25px;
+backdrop-filter:blur(10px);
 }
+
+.title{
+font-size:18px;
+opacity:.8;
+}
+
+.number{
+font-size:32px;
+font-weight:800;
+margin-top:8px;
+}
+
+button{
+width:calc(100% - 30px);
+margin:8px 15px;
+padding:18px;
+border:none;
+border-radius:18px;
+font-size:17px;
+font-weight:700;
+color:#075a9c;
+}
+
+input,select{
+width:calc(100% - 30px);
+margin:8px 15px;
+padding:15px;
+border-radius:15px;
+border:none;
+font-size:16px;
+}
+
+.small{
+font-size:14px;
+opacity:.7;
+}
+
 </style>
 
 </head>
 
+
 <body>
 
-<div id="home">
 
-<div class="header">
+<div id="home" class="page active">
+
+<header>
 ☁️ SKY COLD BREW
-</div>
+</header>
 
 <div class="subtitle">
 Admin Dashboard 🏔️
 </div>
 
+
 <div class="card">
+<div class="title">
 ☕ Продано сегодня
-<div class="value">0 бутылок</div>
 </div>
 
+<div class="number" id="sold">
+0
+</div>
+
+</div>
+
+
+
 <div class="card">
+<div class="title">
 💰 Выручка
-<div class="value">0 ₽</div>
 </div>
+
+<div class="number" id="money">
+0 ₽
+</div>
+
+</div>
+
+
 
 <div class="card">
-📦 Остаток
-<div class="value">0 бутылок</div>
+<div class="title">
+📦 Готовая продукция
+</div>
+
+<div class="number" id="product">
+0 бутылок
+</div>
+
 </div>
 
 
-<button onclick="openStock()">
+
+<button onclick="openPage('stock')">
 📦 Склад
 </button>
 
-<button>
+
+<button onclick="openPage('production')">
 🏭 Производство
 </button>
 
-<button>
+
+<button onclick="openPage('sales')">
 💰 Продажи
 </button>
 
-<button>
+
+<button onclick="openPage('analytics')">
 📊 Аналитика
 </button>
 
+
 </div>
 
 
-<div id="stock" class="hidden">
 
-<div class="header">
+
+
+<div id="stock" class="page">
+
+<header>
 📦 Склад
-</div>
+</header>
 
 
 <div class="card">
-☕ Classic
-<div class="value">
-0 бутылок
-</div>
-</div>
+☕ Кофе
 
-
-<div class="card">
-🍓 Raspberry
-<div class="value">
-0 бутылок
-</div>
-</div>
-
-
-<div class="card">
-🫘 Кофе
-<div class="value">
+<div class="number" id="coffee">
 0 кг
 </div>
 </div>
@@ -136,18 +185,121 @@ Admin Dashboard 🏔️
 
 <div class="card">
 🧴 Бутылки
-<div class="value">
+
+<div class="number" id="bottles">
 0 шт
 </div>
 </div>
 
 
-<button>
+<div class="card">
+🏷️ Этикетки
+
+<div class="number" id="labels">
+0 шт
+</div>
+</div>
+
+
+<div class="card">
+🧴 Готовый Cold Brew
+
+<div class="number" id="ready">
+0 бутылок
+</div>
+</div>
+
+
+<button onclick="openPage('income')">
 ➕ Добавить приход
 </button>
 
 
-<button onclick="closeStock()">
+<button onclick="openPage('home')">
+⬅️ Назад
+</button>
+
+
+</div>
+<div id="income" class="page">
+
+<header>
+➕ Приход товара
+</header>
+
+<select id="incomeType">
+<option value="coffee">☕ Кофе (кг)</option>
+<option value="bottles">🧴 Бутылки (шт)</option>
+<option value="labels">🏷️ Этикетки (шт)</option>
+</select>
+
+<input id="incomeAmount" type="number" placeholder="Количество">
+
+
+<button onclick="addIncome()">
+Сохранить приход
+</button>
+
+
+<button onclick="openPage('stock')">
+⬅️ Назад
+</button>
+
+</div>
+
+
+
+
+
+<div id="production" class="page">
+
+<header>
+🏭 Производство
+</header>
+
+
+<div class="card">
+Создать партию Cold Brew
+</div>
+
+
+<input id="productionAmount" type="number" placeholder="Количество бутылок">
+
+
+<button onclick="makeProduct()">
+Сварить партию
+</button>
+
+
+<button onclick="openPage('home')">
+⬅️ Назад
+</button>
+
+</div>
+
+
+
+
+
+<div id="sales" class="page">
+
+<header>
+💰 Продажи
+</header>
+
+
+<input id="saleAmount" type="number" placeholder="Количество бутылок">
+
+
+<input id="salePrice" type="number" placeholder="Цена за бутылку">
+
+
+<button onclick="addSale()">
+Добавить продажу
+</button>
+
+
+<button onclick="openPage('home')">
 ⬅️ Назад
 </button>
 
@@ -155,18 +307,256 @@ Admin Dashboard 🏔️
 </div>
 
 
+
+
+
+<div id="analytics" class="page">
+
+<header>
+📊 Аналитика
+</header>
+
+
+<div class="card">
+Продано:
+
+<div class="number" id="aSold">
+0
+</div>
+
+</div>
+
+
+<div class="card">
+Выручка:
+
+<div class="number" id="aMoney">
+0 ₽
+</div>
+
+</div>
+
+
+<button onclick="openPage('home')">
+⬅️ Назад
+</button>
+
+
+</div>
 <script>
 
-function openStock(){
-document.getElementById("home").style.display="none";
-document.getElementById("stock").style.display="block";
+let data = JSON.parse(localStorage.getItem("skyColdBrew")) || {
+
+coffee:0,
+bottles:0,
+labels:0,
+ready:0,
+sold:0,
+money:0
+
+};
+
+
+
+function save(){
+
+localStorage.setItem(
+"skyColdBrew",
+JSON.stringify(data)
+);
+
 }
 
 
-function closeStock(){
-document.getElementById("stock").style.display="none";
-document.getElementById("home").style.display="block";
+
+function openPage(id){
+
+document.querySelectorAll(".page")
+.forEach(page=>{
+page.classList.remove("active");
+});
+
+
+document.getElementById(id)
+.classList.add("active");
+
+
+update();
+
 }
+
+
+
+
+function update(){
+
+
+document.getElementById("coffee").innerHTML =
+data.coffee+" кг";
+
+
+document.getElementById("bottles").innerHTML =
+data.bottles+" шт";
+
+
+document.getElementById("labels").innerHTML =
+data.labels+" шт";
+
+
+document.getElementById("ready").innerHTML =
+data.ready+" бутылок";
+
+
+document.getElementById("product").innerHTML =
+data.ready+" бутылок";
+
+
+document.getElementById("sold").innerHTML =
+data.sold+" бутылок";
+
+
+document.getElementById("money").innerHTML =
+data.money+" ₽";
+
+
+document.getElementById("aSold").innerHTML =
+data.sold;
+
+
+document.getElementById("aMoney").innerHTML =
+data.money+" ₽";
+
+
+}
+
+
+
+
+function addIncome(){
+
+let type =
+document.getElementById("incomeType").value;
+
+
+let amount =
+Number(document.getElementById("incomeAmount").value);
+
+
+
+if(!amount) return;
+
+
+
+data[type]+=amount;
+
+
+save();
+
+update();
+
+
+alert("Приход добавлен");
+
+
+openPage("stock");
+
+}
+
+
+
+
+function makeProduct(){
+
+
+let amount =
+Number(document.getElementById("productionAmount").value);
+
+
+
+if(!amount) return;
+
+
+
+if(data.bottles < amount){
+
+alert("Недостаточно бутылок");
+
+return;
+
+}
+
+
+
+data.bottles-=amount;
+
+data.ready+=amount;
+
+
+save();
+
+update();
+
+
+alert("Партия создана");
+
+
+openPage("home");
+
+}
+
+
+
+
+function addSale(){
+
+
+let amount =
+Number(document.getElementById("saleAmount").value);
+
+
+let price =
+Number(document.getElementById("salePrice").value);
+
+
+
+if(!amount || !price) return;
+
+
+
+if(data.ready < amount){
+
+alert("Недостаточно готового продукта");
+
+return;
+
+}
+
+
+
+data.ready-=amount;
+
+data.sold+=amount;
+
+data.money+=amount*price;
+
+
+save();
+
+update();
+
+
+alert("Продажа добавлена");
+
+
+openPage("home");
+
+
+}
+
+
+
+update();
+
 
 </script>
 
