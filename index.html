@@ -14,135 +14,185 @@ box-sizing:border-box;
 
 body{
 margin:0;
-font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial;
-background:linear-gradient(160deg,#021526,#087dcc);
-color:white;
 min-height:100vh;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+color:#06446d;
+background:
+linear-gradient(
+180deg,
+#9edfff 0%,
+#e9f8ff 55%,
+#ffffff 100%
+);
 }
 
-header{
-padding:25px 20px;
-font-size:30px;
-font-weight:800;
+
+/* снежное настроение */
+
+body:before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at 20% 20%,rgba(255,255,255,.7) 0 3px,transparent 4px),
+radial-gradient(circle at 70% 40%,rgba(255,255,255,.6) 0 4px,transparent 5px),
+radial-gradient(circle at 40% 70%,rgba(255,255,255,.7) 0 3px,transparent 4px);
+background-size:120px 120px;
+pointer-events:none;
 }
+
+
+header{
+padding:30px 20px 5px;
+font-size:34px;
+font-weight:900;
+color:#006bb3;
+}
+
 
 .subtitle{
 padding:0 20px 20px;
-opacity:.8;
+color:#427b9e;
 }
+
 
 .page{
 display:none;
 }
 
+
 .active{
 display:block;
 }
 
+
 .card{
 margin:15px;
-padding:20px;
-background:rgba(255,255,255,.13);
-border-radius:25px;
-backdrop-filter:blur(10px);
+padding:22px;
+
+background:
+rgba(255,255,255,.65);
+
+border-radius:28px;
+
+box-shadow:
+0 10px 30px rgba(0,120,200,.15);
+
+border:1px solid rgba(255,255,255,.9);
+
+backdrop-filter:blur(15px);
 }
+
 
 .title{
-font-size:18px;
-opacity:.8;
+font-size:15px;
+color:#5185a6;
 }
 
+
 .number{
-font-size:32px;
-font-weight:800;
+font-size:34px;
+font-weight:900;
+color:#0066a8;
 margin-top:8px;
 }
 
+
 button{
+
 width:calc(100% - 30px);
 margin:8px 15px;
+
 padding:18px;
+
 border:none;
-border-radius:18px;
+
+border-radius:22px;
+
+background:
+linear-gradient(
+135deg,
+#64d2ff,
+#007acb
+);
+
+color:white;
+
 font-size:17px;
-font-weight:700;
-color:#075a9c;
+
+font-weight:800;
+
+box-shadow:
+0 8px 20px rgba(0,120,200,.25);
+
 }
+
 
 input,select{
+
 width:calc(100% - 30px);
+
 margin:8px 15px;
-padding:15px;
-border-radius:15px;
+
+padding:16px;
+
 border:none;
+
+border-radius:18px;
+
 font-size:16px;
+
+background:white;
+
+color:#06446d;
+
 }
 
-.small{
-font-size:14px;
-opacity:.7;
-}
 
 </style>
-
 </head>
 
-
 <body>
-
-
-<div id="home" class="page active">
+  <div id="home" class="page active">
 
 <header>
 ☁️ SKY COLD BREW
 </header>
 
 <div class="subtitle">
-Admin Dashboard 🏔️
+🏂 Alpine Cold Coffee Admin
 </div>
 
 
 <div class="card">
-<div class="title">
-☕ Продано сегодня
+<div class="title">☕ Продано сегодня</div>
+<div class="number" id="sold">0 бутылок</div>
 </div>
-
-<div class="number" id="sold">
-0
-</div>
-
-</div>
-
 
 
 <div class="card">
-<div class="title">
-💰 Выручка
+<div class="title">💰 Выручка</div>
+<div class="number" id="money">0 ₽</div>
 </div>
-
-<div class="number" id="money">
-0 ₽
-</div>
-
-</div>
-
 
 
 <div class="card">
-<div class="title">
-📦 Готовая продукция
-</div>
-
-<div class="number" id="product">
-0 бутылок
-</div>
-
+<div class="title">📦 Готовая продукция</div>
+<div class="number" id="ready">0 бутылок</div>
 </div>
 
 
 
 <button onclick="openPage('stock')">
 📦 Склад
+</button>
+
+
+<button onclick="openPage('income')">
+➕ Приход
 </button>
 
 
@@ -180,6 +230,7 @@ Admin Dashboard 🏔️
 <div class="number" id="coffee">
 0 кг
 </div>
+
 </div>
 
 
@@ -189,6 +240,7 @@ Admin Dashboard 🏔️
 <div class="number" id="bottles">
 0 шт
 </div>
+
 </div>
 
 
@@ -198,21 +250,18 @@ Admin Dashboard 🏔️
 <div class="number" id="labels">
 0 шт
 </div>
+
 </div>
 
 
 <div class="card">
-🧴 Готовый Cold Brew
+❄️ Готовый Cold Brew
 
-<div class="number" id="ready">
+<div class="number" id="stockReady">
 0 бутылок
 </div>
+
 </div>
-
-
-<button onclick="openPage('income')">
-➕ Добавить приход
-</button>
 
 
 <button onclick="openPage('home')">
@@ -221,17 +270,34 @@ Admin Dashboard 🏔️
 
 
 </div>
+
+
+
+
+
 <div id="income" class="page">
 
 <header>
-➕ Приход товара
+➕ Приход
 </header>
 
+
 <select id="incomeType">
-<option value="coffee">☕ Кофе (кг)</option>
-<option value="bottles">🧴 Бутылки (шт)</option>
-<option value="labels">🏷️ Этикетки (шт)</option>
+
+<option value="coffee">
+☕ Кофе
+</option>
+
+<option value="bottles">
+🧴 Бутылки
+</option>
+
+<option value="labels">
+🏷️ Этикетки
+</option>
+
 </select>
+
 
 <input id="incomeAmount" type="number" placeholder="Количество">
 
@@ -241,9 +307,10 @@ Admin Dashboard 🏔️
 </button>
 
 
-<button onclick="openPage('stock')">
+<button onclick="openPage('home')">
 ⬅️ Назад
 </button>
+
 
 </div>
 
@@ -258,16 +325,11 @@ Admin Dashboard 🏔️
 </header>
 
 
-<div class="card">
-Создать партию Cold Brew
-</div>
-
-
 <input id="productionAmount" type="number" placeholder="Количество бутылок">
 
 
 <button onclick="makeProduct()">
-Сварить партию
+Создать партию
 </button>
 
 
@@ -275,12 +337,8 @@ Admin Dashboard 🏔️
 ⬅️ Назад
 </button>
 
+
 </div>
-
-
-
-
-
 <div id="sales" class="page">
 
 <header>
@@ -343,7 +401,13 @@ Admin Dashboard 🏔️
 
 
 </div>
+
+
+
+
+
 <script>
+
 
 let data = JSON.parse(localStorage.getItem("skyColdBrew")) || {
 
@@ -369,6 +433,7 @@ JSON.stringify(data)
 
 
 
+
 function openPage(id){
 
 document.querySelectorAll(".page")
@@ -388,6 +453,7 @@ update();
 
 
 
+
 function update(){
 
 
@@ -403,11 +469,11 @@ document.getElementById("labels").innerHTML =
 data.labels+" шт";
 
 
-document.getElementById("ready").innerHTML =
+document.getElementById("stockReady").innerHTML =
 data.ready+" бутылок";
 
 
-document.getElementById("product").innerHTML =
+document.getElementById("ready").innerHTML =
 data.ready+" бутылок";
 
 
@@ -446,7 +512,6 @@ Number(document.getElementById("incomeAmount").value);
 if(!amount) return;
 
 
-
 data[type]+=amount;
 
 
@@ -476,7 +541,6 @@ Number(document.getElementById("productionAmount").value);
 if(!amount) return;
 
 
-
 if(data.bottles < amount){
 
 alert("Недостаточно бутылок");
@@ -484,7 +548,6 @@ alert("Недостаточно бутылок");
 return;
 
 }
-
 
 
 data.bottles-=amount;
@@ -502,7 +565,9 @@ alert("Партия создана");
 
 openPage("home");
 
+
 }
+
 
 
 
@@ -525,7 +590,7 @@ if(!amount || !price) return;
 
 if(data.ready < amount){
 
-alert("Недостаточно готового продукта");
+alert("Недостаточно продукции");
 
 return;
 
