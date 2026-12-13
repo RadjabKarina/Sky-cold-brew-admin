@@ -7,65 +7,58 @@
 
 <style>
 body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
-    background: linear-gradient(160deg, #041b33, #0879c9);
-    color: white;
-    min-height: 100vh;
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,Arial;
+    background:linear-gradient(160deg,#041b33,#0879c9);
+    color:white;
+    min-height:100vh;
 }
 
 .header {
-    padding: 30px 20px 10px;
-    font-size: 32px;
-    font-weight: 800;
+    padding:30px 20px 10px;
+    font-size:32px;
+    font-weight:800;
 }
 
 .subtitle {
-    padding: 0 20px 20px;
-    opacity: 0.8;
-    font-size: 18px;
+    padding:0 20px 20px;
+    opacity:.8;
 }
 
 .card {
-    margin: 15px;
-    padding: 22px;
-    background: rgba(255,255,255,0.12);
-    border-radius: 24px;
-    backdrop-filter: blur(10px);
-}
-
-.title {
-    font-size: 17px;
+    margin:15px;
+    padding:22px;
+    background:rgba(255,255,255,.12);
+    border-radius:24px;
 }
 
 .value {
-    margin-top: 10px;
-    font-size: 34px;
-    font-weight: bold;
+    font-size:32px;
+    font-weight:bold;
+    margin-top:10px;
 }
 
 button {
-    width: calc(100% - 30px);
-    margin: 8px 15px;
-    padding: 18px;
-    border-radius: 18px;
-    border: none;
-    background: white;
-    color: #075a9c;
-    font-size: 18px;
-    font-weight: 600;
+    width:calc(100% - 30px);
+    margin:8px 15px;
+    padding:18px;
+    border-radius:18px;
+    border:none;
+    font-size:18px;
+    font-weight:600;
+    color:#075a9c;
 }
 
-.footer {
-    text-align: center;
-    margin-top: 30px;
-    opacity: 0.7;
+.hidden {
+    display:none;
 }
 </style>
 
 </head>
 
 <body>
+
+<div id="home">
 
 <div class="header">
 ☁️ SKY COLD BREW
@@ -75,37 +68,28 @@ button {
 Admin Dashboard 🏔️
 </div>
 
-
 <div class="card">
-<div class="title">☕ Продано сегодня</div>
+☕ Продано сегодня
 <div class="value">0 бутылок</div>
 </div>
 
-
 <div class="card">
-<div class="title">💰 Выручка</div>
+💰 Выручка
 <div class="value">0 ₽</div>
 </div>
 
-
 <div class="card">
-<div class="title">📦 Остаток продукции</div>
+📦 Остаток
 <div class="value">0 бутылок</div>
 </div>
 
 
-<div class="card">
-<div class="title">🫘 Кофе на складе</div>
-<div class="value">0 кг</div>
-</div>
-
-
-<button>
-🏭 Производство
+<button onclick="openStock()">
+📦 Склад
 </button>
 
 <button>
-📦 Склад
+🏭 Производство
 </button>
 
 <button>
@@ -116,10 +100,76 @@ Admin Dashboard 🏔️
 📊 Аналитика
 </button>
 
-
-<div class="footer">
-Dream. Brew. Ride. 🏂
 </div>
+
+
+<div id="stock" class="hidden">
+
+<div class="header">
+📦 Склад
+</div>
+
+
+<div class="card">
+☕ Classic
+<div class="value">
+0 бутылок
+</div>
+</div>
+
+
+<div class="card">
+🍓 Raspberry
+<div class="value">
+0 бутылок
+</div>
+</div>
+
+
+<div class="card">
+🫘 Кофе
+<div class="value">
+0 кг
+</div>
+</div>
+
+
+<div class="card">
+🧴 Бутылки
+<div class="value">
+0 шт
+</div>
+</div>
+
+
+<button>
+➕ Добавить приход
+</button>
+
+
+<button onclick="closeStock()">
+⬅️ Назад
+</button>
+
+
+</div>
+
+
+<script>
+
+function openStock(){
+document.getElementById("home").style.display="none";
+document.getElementById("stock").style.display="block";
+}
+
+
+function closeStock(){
+document.getElementById("stock").style.display="none";
+document.getElementById("home").style.display="block";
+}
+
+</script>
+
 
 </body>
 </html>
